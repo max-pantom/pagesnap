@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>PageSnap Settings</title>
+  <style>
+    body { font: 14px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 24px; max-width: 800px; }
+    h1 { font-size: 20px; margin: 0 0 16px; }
+    section { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    label { font-weight: 600; }
+    input[type="text"] { width: 100%; padding: 10px; font: inherit; border-radius: 8px; border: 1px solid #ccc; margin-top: 6px; }
+    .row { display: flex; gap: 10px; align-items: center; }
+    .hint { color: #666; margin-top: 6px; }
+    code { background: rgba(0,0,0,.05); padding: 2px 6px; border-radius: 6px; }
+    .preview { padding: 10px; border-radius: 8px; background: rgba(0,0,0,.04); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <h1>PageSnap Settings</h1>
+
+  <section>
+    <label for="tmpl">Filename template</label>
+    <input id="tmpl" type="text" placeholder="{host}_{yyyy}-{mm}-{dd}_{width}x{height}" />
+    <div class="hint">
+      Tokens: <code>{title}</code> <code>{host}</code> <code>{yyyy}</code> <code>{mm}</code> <code>{dd}</code>
+      <code>{hh}</code> <code>{min}</code> <code>{width}</code> <code>{height}</code>
+    </div>
+    <div class="preview">Preview: <span id="preview">…</span>.png</div>
+  </section>
+
+  <section class="row">
+    <input id="wm" type="checkbox" />
+    <label for="wm">Watermark with URL and timestamp</label>
+  </section>
+
+  <section class="row">
+    <input id="ac" type="checkbox" />
+    <label for="ac">Automatically copy to clipboard after saving</label>
+  </section>
+
+  <script src="options.js"></script>
+</body>
+</html>
